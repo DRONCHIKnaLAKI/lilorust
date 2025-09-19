@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Shop - Магазин сервера</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Rust Shop</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">Главная</a>
+                    <a href="shop.html" class="nav-link">Магазин</a>
+                    <a href="profile.html" class="nav-link">Профиль</a>
+                    <a href="#" class="nav-link" onclick="openCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <button class="btn btn-primary" onclick="loginWithSteam()">
+                        <i class="fab fa-steam"></i>
+                        Войти через Steam
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Добро пожаловать в Rust Shop!</h1>
+                <p>Покупайте предметы, VIP статусы и киты для вашего любимого сервера</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>1,234 игрока онлайн</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>567 покупок сегодня</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span>4.9/5 рейтинг</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary btn-large">Перейти в магазин</a>
+                    <a href="#features" class="btn btn-secondary btn-large">Узнать больше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Почему выбирают нас?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Мгновенная выдача</h3>
+                    <p>Предметы выдаются автоматически в течение 30 секунд после покупки</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Безопасность</h3>
+                    <p>Все платежи защищены шифрованием, ваши данные в безопасности</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Наша команда поддержки всегда готова помочь вам</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Бонусы и скидки</h3>
+                    <p>Регулярные акции и бонусы для постоянных клиентов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items -->
+    <section class="popular-items">
+        <div class="container">
+            <h2>Популярные товары</h2>
+            <div class="items-grid" id="popularItems">
+                <!-- Items will be loaded via JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="shop.html" class="btn btn-primary">Смотреть все товары</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Server Info -->
+    <section class="server-info">
+        <div class="container">
+            <div class="server-info-content">
+                <div class="server-details">
+                    <h2>Информация о сервере</h2>
+                    <div class="server-stats">
+                        <div class="server-stat">
+                            <i class="fas fa-server"></i>
+                            <div>
+                                <span class="stat-label">Сервер</span>
+                                <span class="stat-value">GUA MAIN</span>
+                            </div>
+                        </div>
+                        <div class="server-stat">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="stat-label">Онлайн</span>
+                                <span class="stat-value" id="serverOnline">86/110</span>
+                            </div>
+                        </div>
+                        <div class="server-stat">
+                            <i class="fas fa-map"></i>
+                            <div>
+                                <span class="stat-label">Карта</span>
+                                <span class="stat-value">3650</span>
+                            </div>
+                        </div>
+                        <div class="server-stat">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <span class="stat-label">Режим</span>
+                                <span class="stat-value">PVP x2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="server-actions">
+                        <button class="btn btn-primary" onclick="connectToServer()">
+                            <i class="fas fa-play"></i>
+                            Подключиться к серверу
+                        </button>
+                        <button class="btn btn-secondary" onclick="copyServerIP()">
+                            <i class="fas fa-copy"></i>
+                            Скопировать IP
+                        </button>
+                    </div>
+                </div>
+                <div class="server-image">
+                    <img src="https://via.placeholder.com/500x300/2c3e50/ffffff?text=Rust+Server" alt="Rust Server">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rust Shop</h3>
+                    <p>Лучший магазин для вашего Rust сервера</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Магазин</h4>
+                    <ul>
+                        <li><a href="shop.html">Все товары</a></li>
+                        <li><a href="shop.html?category=weapons">Оружие</a></li>
+                        <li><a href="shop.html?category=vip">VIP статусы</a></li>
+                        <li><a href="shop.html?category=kits">Киты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Правила</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@rustshop.com</p>
+                        <p><i class="fab fa-discord"></i> Discord сервер</p>
+                        <p><i class="fas fa-globe"></i> www.rustshop.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rust Shop. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Корзина</h3>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Итого:</span>
+                        <span id="cartTotal">0 ₽</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCart()">Продолжить покупки</button>
+                <button class="btn btn-primary" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход в систему</h3>
+                <span class="close" onclick="closeLogin()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <button class="btn btn-steam" onclick="loginWithSteam()">
+                        <i class="fab fa-steam"></i>
+                        Войти через Steam
+                    </button>
+                    <div class="login-divider">
+                        <span>или</span>
+                    </div>
+                    <form class="login-form">
+                        <input type="text" placeholder="Steam ID" id="steamIdInput">
+                        <button type="submit" class="btn btn-primary">Войти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>

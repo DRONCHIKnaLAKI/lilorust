@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин - Rust Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Rust Shop</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="shop.html" class="nav-link active">Магазин</a>
+                    <a href="profile.html" class="nav-link">Профиль</a>
+                    <a href="#" class="nav-link" onclick="openCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <button class="btn btn-primary" onclick="loginWithSteam()">
+                        <i class="fab fa-steam"></i>
+                        Войти через Steam
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Content -->
+    <main class="shop-main">
+        <div class="container">
+            <div class="shop-header">
+                <h1>Магазин</h1>
+                <div class="shop-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="filter-dropdown">
+                        <select id="categoryFilter">
+                            <option value="">Все категории</option>
+                            <option value="weapons">Оружие</option>
+                            <option value="tools">Инструменты</option>
+                            <option value="resources">Ресурсы</option>
+                            <option value="building">Строительство</option>
+                            <option value="vip">VIP статусы</option>
+                            <option value="kits">Киты</option>
+                        </select>
+                    </div>
+                    <div class="sort-dropdown">
+                        <select id="sortSelect">
+                            <option value="popular">Популярные</option>
+                            <option value="price-low">Цена: по возрастанию</option>
+                            <option value="price-high">Цена: по убыванию</option>
+                            <option value="newest">Новинки</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">Все товары</button>
+                    <button class="category-tab" data-category="weapons">Оружие</button>
+                    <button class="category-tab" data-category="tools">Инструменты</button>
+                    <button class="category-tab" data-category="resources">Ресурсы</button>
+                    <button class="category-tab" data-category="building">Строительство</button>
+                    <button class="category-tab" data-category="vip">VIP статусы</button>
+                    <button class="category-tab" data-category="kits">Киты</button>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div class="items-container">
+                <div class="items-grid" id="itemsGrid">
+                    <!-- Items will be loaded via JavaScript -->
+                </div>
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Загрузка товаров...</span>
+                </div>
+                <div class="no-items" id="noItems" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>Товары не найдены</h3>
+                    <p>Попробуйте изменить фильтры поиска</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modalItemName">Название товара</h3>
+                <span class="close" onclick="closeItemModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="item-details">
+                    <div class="item-image">
+                        <img id="modalItemImage" src="" alt="">
+                    </div>
+                    <div class="item-info">
+                        <div class="item-price">
+                            <span class="price" id="modalItemPrice">0 ₽</span>
+                            <span class="old-price" id="modalItemOldPrice"></span>
+                        </div>
+                        <div class="item-description" id="modalItemDescription">
+                            Описание товара
+                        </div>
+                        <div class="item-features" id="modalItemFeatures">
+                            <!-- Features will be loaded -->
+                        </div>
+                        <div class="item-quantity">
+                            <label>Количество:</label>
+                            <div class="quantity-controls">
+                                <button onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="itemQuantity" value="1" min="1" max="100">
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary btn-large" onclick="addToCartFromModal()">
+                                <i class="fas fa-shopping-cart"></i>
+                                Добавить в корзину
+                            </button>
+                            <button class="btn btn-secondary btn-large" onclick="buyNow()">
+                                <i class="fas fa-bolt"></i>
+                                Купить сейчас
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Корзина</h3>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Итого:</span>
+                        <span id="cartTotal">0 ₽</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCart()">Продолжить покупки</button>
+                <button class="btn btn-primary" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход в систему</h3>
+                <span class="close" onclick="closeLogin()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <button class="btn btn-steam" onclick="loginWithSteam()">
+                        <i class="fab fa-steam"></i>
+                        Войти через Steam
+                    </button>
+                    <div class="login-divider">
+                        <span>или</span>
+                    </div>
+                    <form class="login-form">
+                        <input type="text" placeholder="Steam ID" id="steamIdInput">
+                        <button type="submit" class="btn btn-primary">Войти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>
